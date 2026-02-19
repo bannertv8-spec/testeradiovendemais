@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rádio Vende+ PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILO INSPIRADO NA RÁDIO GLOBO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background-color: #f6f8f9;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        /* HEADER PERSONALIZADO */
+        .header {
+            background: linear-gradient(135deg, #E72676 0%, #D31F6A 100%);
+            color: white;
+            padding: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #F6EB14;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text span {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+        
+        .live-badge {
+            background: #ff0000;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* MENU EXPOSTO */
+        .menu-exposto {
+            background: #D31F6A;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: nowrap;
+            padding: 0 0.5rem;
+        }
+        
+        .menu-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .menu-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* RELÓGIO MODERNO - COM OUVINTES */
+        .clock-section {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 0.8rem;
+        }
+        
+        .clock-container {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            box-shadow: 0 10px 20px rgba(231,38,118,0.2);
+            border: 2px solid #E72676;
+            height: 46px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .digital-clock {
+            font-size: 1.4rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            color: #F6EB14;
+            text-shadow: 0 0 10px rgba(246,235,20,0.3);
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.3);
+            padding: 0.1rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid #E72676;
+            white-space: nowrap;
+        }
+        
+        .date-info {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 0.1rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid #F6EB14;
+            height: 32px;
+            white-space: nowrap;
+        }
+        
+        .clock-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .clock-weekday {
+            font-size: 0.75rem;
+            color: #E72676;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .listener-info {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(231,38,118,0.2);
+            padding: 0.1rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid #E72676;
+            height: 32px;
+            white-space: nowrap;
+        }
+        
+        .listener-info i {
+            color: #F6EB14;
+            font-size: 0.9rem;
+        }
+        
+        .listener-info span {
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .share-btn-small {
+            background: #F6EB14;
+            color: #E72676;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            border: 1px solid #E72676;
+        }
+        
+        .share-btn-small:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #F6EB14;
+        }
+        
+        /* LETREIRO (TICKER) */
+        .ticker-container {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 0.8rem;
+        }
+        
+        .ticker-wrapper {
+            background: linear-gradient(135deg, #E72676, #D31F6A);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(231,38,118,0.3);
+            border: 2px solid #F6EB14;
+            height: 54px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker {
+            display: inline-block;
+            animation: ticker 20s linear infinite;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+        
+        .ticker i {
+            margin: 0 1rem;
+            color: #F6EB14;
+            font-size: 1rem;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* VIDEO CONTAINER */
+        .video-section {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 0.8rem;
+        }
+        
+        .video-hero {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(231,38,118,0.4);
+            border: 3px solid #E72676;
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+        
+        .video-hero video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s linear;
+            display: block;
+        }
+        
+        .video-hero:hover video {
+            transform: scale(1.1);
+        }
+        
+        /* PLAYER PRINCIPAL */
+        .player-section {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 0.8rem;
+        }
+        
+        .player-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        .player-header {
+            background: linear-gradient(135deg, #E72676, #D31F6A);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex: 1;
+        }
+        
+        .vinyl-icon {
+            font-size: 2.5rem;
+            color: #F6EB14;
+            animation: spin 8s linear infinite;
+        }
+        
+        .track-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        
+        .track-info p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .live-indicator {
+            background: #ff0000;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .player-controls {
+            padding: 1.5rem;
+            background: #fafafa;
+        }
+        
+        .progress-area {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 5px;
+            background: #ddd;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #E72676, #F6EB14);
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+        
+        .time {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #E72676;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            background: #E72676;
+            color: white;
+        }
+        
+        .btn-play {
+            width: 60px;
+            height: 60px;
+            background: #E72676;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .btn-play:hover {
+            background: #D31F6A;
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 4px;
+            -webkit-appearance: none;
+            background: linear-gradient(90deg, #E72676, #F6EB14);
+            border-radius: 2px;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #E72676;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        /* SEÇÕES */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 1.5rem 0 1rem;
+            color: #E72676;
+            border-left: 5px solid #F6EB14;
+            padding-left: 0.8rem;
+        }
+        
+        /* PLAYLIST */
+        .playlist-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .playlist-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            color: #E72676;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.8rem;
+        }
+        
+        .playlist-header i {
+            font-size: 1.5rem;
+        }
+        
+        .playlist-header h2 {
+            font-size: 1.3rem;
+        }
+        
+        .playlist-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .playlist-item:hover {
+            background: #f0f0f0;
+        }
+        
+        .playlist-item.active {
+            background: rgba(231,38,118,0.1);
+            border-left: 4px solid #E72676;
+        }
+        
+        .item-number {
+            width: 25px;
+            height: 25px;
+            background: #E72676;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 700;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        
+        .item-artist {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .item-duration {
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        /* ANÚNCIOS */
+        .ad-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px dashed #E72676;
+        }
+        
+        .ad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .ad-header h3 {
+            font-size: 1.1rem;
+        }
+        
+        .ad-timer {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            font-family: monospace;
+            color: #E72676;
+            text-shadow: 2px 2px 0 #F6EB14;
+        }
+        
+        .ad-status {
+            background: linear-gradient(135deg, #E72676, #D31F6A);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .toggle-btn {
+            background: #E72676;
+            color: white;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-btn.off {
+            background: #999;
+        }
+        
+        .toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(231,38,118,0.4);
+        }
+        
+        /* NOTIFICAÇÃO */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #E72676;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            box-shadow: 0 4px 20px rgba(231,38,118,0.4);
+            transition: all 0.4s;
+            z-index: 1000;
+            font-weight: 600;
+            border: 2px solid #F6EB14;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* STATUS */
+        .status-bar {
+            background: white;
+            border-radius: 12px;
+            padding: 0.8rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            font-size: 0.85rem;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        /* PROGRAMAÇÃO */
+        .programacao-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .programacao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .programacao-card {
+            background: linear-gradient(135deg, #E72676, #D31F6A);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #F6EB14;
+        }
+        
+        .programacao-card i {
+            font-size: 2rem;
+            color: #F6EB14;
+            margin-bottom: 0.5rem;
+        }
+        
+        .programacao-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .programacao-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .programacao-card .horario {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #F6EB14;
+            margin-top: 0.5rem;
+        }
+        
+        /* MEDIA QUERIES PARA CELULAR */
+        @media (max-width: 768px) {
+            .clock-container {
+                padding: 0.3rem 0.8rem;
+                gap: 0.4rem;
+                height: auto;
+                min-height: 42px;
+                flex-wrap: wrap;
+            }
+            
+            .digital-clock {
+                font-size: 1.2rem;
+                padding: 0.1rem 0.6rem;
+            }
+            
+            .date-info {
+                padding: 0.1rem 0.6rem;
+                gap: 0.3rem;
+                height: 28px;
+            }
+            
+            .clock-date {
+                font-size: 0.75rem;
+            }
+            
+            .clock-weekday {
+                font-size: 0.65rem;
+            }
+            
+            .listener-info {
+                padding: 0.1rem 0.6rem;
+                height: 28px;
+            }
+            
+            .listener-info span {
+                font-size: 0.75rem;
+            }
+            
+            .share-btn-small {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+            
+            .ticker-wrapper {
+                height: 50px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1rem;
+            }
+            
+            .logo-text span {
+                font-size: 0.6rem;
+            }
+            
+            .menu-container {
+                justify-content: flex-start;
+            }
+            
+            .buttons {
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .btn-play {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+            
+            .ad-timer {
+                font-size: 2.2rem;
+            }
+            
+            .notification {
+                font-size: 0.8rem;
+                padding: 0.6rem 1.2rem;
+            }
+            
+            .programacao-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .clock-container {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.4rem;
+            }
+            
+            .digital-clock {
+                font-size: 1.1rem;
+            }
+            
+            .date-info {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .ticker-wrapper {
+                height: 46px;
+            }
+            
+            .player-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .now-playing {
+                justify-content: center;
+            }
+            
+            .track-info h3 {
+                font-size: 1rem;
+            }
+            
+            .volume-control {
+                max-width: 100%;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <i class="fas fa-broadcast-tower logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Rádio Vende+ PRO</h1>
+                    <span>A rádio que vende com você</span>
+                </div>
+            </div>
+            <div class="live-badge">
+                <i class="fas fa-circle"></i> AO VIVO
+            </div>
+        </div>
+    </header>
+    
+    <!-- MENU EXPOSTO -->
+    <nav class="menu-exposto">
+        <div class="menu-container">
+            <a href="#" class="menu-item" onclick="window.location.reload(); return false;">Início</a>
+            <a href="#programacao" class="menu-item">Programação</a>
+            <a href="#musicas" class="menu-item">Músicas</a>
+            <a href="#eventos" class="menu-item">Eventos</a>
+            <a href="#contato" class="menu-item">Contato</a>
+        </div>
+    </nav>
+    
+    <!-- RELÓGIO MODERNO COM OUVINTES E COMPARTILHAR -->
+    <div class="clock-section">
+        <div class="clock-container">
+            <div class="digital-clock" id="digitalClock">00:00:00</div>
+            <div class="date-info">
+                <div class="clock-weekday" id="clockWeekday"></div>
+                <div class="clock-date" id="clockDate"></div>
+            </div>
+            <div class="listener-info">
+                <i class="fas fa-headphones"></i>
+                <span id="listenerCount">1.247</span>
+            </div>
+            <button class="share-btn-small" id="shareBtn">
+                <i class="fas fa-share-alt"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- LETREIRO (TICKER) -->
+    <div class="ticker-container">
+        <div class="ticker-wrapper">
+            <div class="ticker" id="ticker">
+                <i class="fas fa-star"></i> RÁDIO VENDE+ PRO - 24 HORAS NO AR <i class="fas fa-star"></i>
+                AS MELHORES MÚSICAS SEM PARAR <i class="fas fa-star"></i>
+                PEÇA SUA MÚSICA NO WHATSAPP 12 98846-1978 <i class="fas fa-star"></i>
+            TESTE ATÉ 20 DE ABRIL <i class="fas fa-star"></i>
+                AUTO-PLAY ATIVADO - NÃO PRECISA CLICAR <i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- VIDEO HERO -->
+    <section class="video-section">
+        <div class="video-hero">
+            <video autoplay loop muted playsinline>
+                <source src="MAP.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo HTML5.
+            </video>
+        </div>
+    </section>
+    
+    <!-- PLAYER PRINCIPAL -->
+    <main class="player-section" id="musicas">
+        <div class="player-card">
+            <div class="player-header">
+                <div class="now-playing">
+                    <i class="fas fa-compact-disc vinyl-icon"></i>
+                    <div class="track-info" id="trackInfo">
+                        <h3 id="trackTitle">Rádio Vende+ PRO</h3>
+                        <p id="trackArtist">Sistema Automático</p>
+                    </div>
+                </div>
+                <div class="live-indicator">
+                    <i class="fas fa-play"></i> TOCANDO AGORA
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <div class="progress-area">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="time" id="totalTime">0:00</span>
+                </div>
+                
+                <div class="buttons">
+                    <button class="btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                    <button class="btn btn-play" id="playPauseBtn"><i class="fas fa-play"></i></button>
+                    <button class="btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                    <button class="btn" id="shuffleBtn"><i class="fas fa-random"></i></button>
+                    <button class="btn" id="repeatBtn"><i class="fas fa-redo-alt"></i></button>
+                </div>
+                
+                <div class="volume-control">
+                    <i class="fas fa-volume-up" id="volumeIcon"></i>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80">
+                    <span id="volumePercent">80%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROGRAMAÇÃO -->
+        <div class="programacao-section" id="programacao">
+            <div class="playlist-header">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>Programação</h2>
+            </div>
+            <div class="programacao-grid">
+                <div class="programacao-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Manhã Musical</h3>
+                    <p>As melhores músicas para começar o dia</p>
+                    <div class="horario">06:00 - 12:00</div>
+                </div>
+                <div class="programacao-card">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Tarde com Músicas</h3>
+                    <p>Ritmo e diversão para sua tarde</p>
+                    <div class="horario">12:00 - 18:00</div>
+                </div>
+                <div class="programacao-card">
+                    <i class="fas fa-moon"></i>
+                    <h3>Noite Super Hits</h3>
+                    <p>Os maiores sucessos da noite</p>
+                    <div class="horario">18:00 - 00:00</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PLAYLIST -->
+        <div class="playlist-section">
+            <div class="playlist-header">
+                <i class="fas fa-list"></i>
+                <h2>Playlist em Destaque</h2>
+            </div>
+            <div class="playlist-items" id="playlistContainer"></div>
+        </div>
+        
+        <!-- EVENTOS -->
+        <div class="playlist-section" id="eventos">
+            <div class="playlist-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Próximos Eventos</h2>
+            </div>
+            <div style="padding: 1rem; text-align: center;">
+                <p><i class="fas fa-music"></i> Show ao vivo - Sábado 20:00</p>
+                <p><i class="fas fa-star"></i> Festa de Aniversário - Domingo 18:00</p>
+                <p><i class="fas fa-microphone"></i> Encontro de Fãs - Próxima Sexta</p>
+            </div>
+        </div>
+        
+        <!-- ANÚNCIOS -->
+        <div class="ad-container">
+            <div class="ad-header">
+                <h3><i class="fas fa-ad"></i> Próximo Anúncio</h3>
+                <button class="toggle-btn" id="toggleAdsBtn">
+                    <i class="fas fa-toggle-on"></i> Ativo
+                </button>
+            </div>
+            <div class="ad-timer" id="adTimer">10 músicas</div>
+            <div class="ad-status" id="adStatus">Aguardando...</div>
+            <div style="display: flex; gap: 0.8rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+                <button class="toggle-btn" id="testAdBtn">Testar Anúncio</button>
+                <button class="toggle-btn" id="skipAdBtn" style="background: #666; display: none;">Pular</button>
+            </div>
+        </div>
+        
+        <!-- CONTATO -->
+        <div class="playlist-section" id="contato">
+            <div class="playlist-header">
+                <i class="fas fa-phone-alt"></i>
+                <h2>Contato</h2>
+            </div>
+            <div style="padding: 1rem; text-align: center;">
+                <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> WhatsApp: (12) 98846-1978</p>
+                <p><i class="fas fa-envelope" style="color: #E72676;"></i> Email: piaumidi@.com</p>
+                <p><i class="fas fa-map-marker-alt" style="color: #E72676;"></i> São José dos Campos - SP</p>
+            </div>
+        </div>
+        
+        <!-- STATUS -->
+        <div class="status-bar">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div class="status-dot"></div>
+                <span id="systemStatus">Reprodução automática ativa</span>
+            </div>
+            <span id="currentMode">🎵 Modo Música</span>
+            <span id="adsStatus">📢 Anúncios Ativos</span>
+        </div>
+    </main>
+    
+    <!-- NOTIFICAÇÃO -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Bem-vindo à Rádio Vende+ PRO!</span>
+    </div>
+    
+    <!-- PLAYERS -->
+    <audio id="musicPlayer" preload="auto"></audio>
+    <audio id="adPlayer" preload="auto"></audio>
+
+    <footer>
+        <p>Rádio Vende+ PRO &copy; 2025 - Tocando automaticamente sem necessidade de clique</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+            <i class="fab fa-whatsapp"></i> Contato: (12) 98846-1978
+        </p>
+    </footer>
+
+    <script>
+        // ============================================
+        // ⭐⭐⭐ SUAS MÚSICAS ⭐⭐⭐
+        // ============================================
+        const musicTracks = [
+            {
+                id: 1,
+                title: "Die With A Smile",
+                artist: "Lady Gaga & Bruno Mars",
+                src: "Lady_Gaga_Bruno_Mars_Die_With_A_Smile_muzzik.m4a",
+                duration: "4:20"
+            },
+            {
+                id: 2,
+                title: "Sunrise",
+                artist: "Simply Red",
+                src: "Simply_Red_Sunrise_muzzik.m4a",
+                duration: "4:00"
+            },
+            {
+                id: 3,
+                title: "Sorri, Sou Rei",
+                artist: "Natiruts",
+                src: "Natiruts_Sorri_Sou_Rei_muzzik.m4a",
+                duration: "3:22"
+            },
+            {
+                id: 4,
+                title: "Toda Forma de Amor",
+                artist: "Lulu Santos",
+                src: "Lulu_Santos_Toda_Forma_de_Amor_Um_Certo_Algu_m_O_ltimo_Rom_ntico_muzzik.m4a",
+                duration: "3:30"
+            },
+            {
+                id: 5,
+                title: "More Than A Woman",
+                artist: "Bee Gees",
+                src: "Bee_Gees_More_Than_A_Woman_muzzik.m4a",
+                duration: "3:45"
+            },
+            {
+                id: 6,
+                title: "Ainda Bem",
+                artist: "Xandê de Pilares",
+                src: "Xande_de_Pilares_Ainda_Bem_muzzik.m4a",
+                duration: "4:15"
+            },
+            {
+                id: 7,
+                title: "P.D.A. (We Just Don't Care)",
+                artist: "John Legend",
+                src: "John_Legend_P_D_A_muzzik.m4a",
+                duration: "3:32"
+            },
+            {
+                id: 8,
+                title: "Foi Bom, Mas Foi Ontem",
+                artist: "Grupo Menos é Mais e João Gomes",
+                src: "Grupo Menos é Mais e João Gomes - Foi Bom_ Mas Foi Ontem (Clipe Oficial)(MP3_160K).mp3",
+                duration: "3:48"
+            },
+            {
+                id: 9,
+                title: "S os Loucos Sabem",
+                artist: "Charlie Brown Jr.",
+                src: "Charlie_Brown_Jr_S_os_loucos_sabem_muzzik.m4a",
+                duration: "3:55"
+            },
+            {
+                id: 10,
+                title: "Flavio Venturini feat. Jota Quest",
+                artist: "Flavio Venturini feat. Jota Quest",
+                src: "9Flavio_Venturini_Flavio_Venturini_Feat_Jota_muzzik.m4a",
+                duration: "4:08"
+            }
+        ];
+
+        // ============================================
+        // ANÚNCIOS
+        // ============================================
+        const advertisements = [
+            {
+                id: 1,
+                title: "Super Promoção",
+                description: "Descontos imperdíveis",
+                src: "zzcv.mp3",
+                duration: "0:35"
+            },
+            {
+                id: 2,
+                title: "Mega Oferta",
+                description: "Só hoje!",
+                src: "zzcv.mp3",
+                duration: "0:30"
+            },
+            {
+                id: 3,
+                title: "Lançamento",
+                description: "Produto novo chegando",
+                src: "zzcv.mp3",
+                duration: "0:25"
+            }
+        ];
+
+        // ============================================
+        // CONFIGURAÇÕES
+        // ============================================
+        const CONFIG = {
+            musicBetweenAds: 10, // Anúncio a cada 10 músicas
+            defaultVolume: 80,
+            autoStart: true
+        };
+
+        // Estado global
+        let playlist = [...musicTracks];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let isAdPlaying = false;
+        let adsEnabled = true;
+        let shuffleMode = false;
+        let repeatMode = false;
+        let musicPlayedCount = 0;
+        let currentAdIndex = 0;
+        let musicPausedTime = 0;
+        let autoPlayAttempted = false;
+        let listenerCount = 1247; // Ouvintes fictícios
+
+        // Elementos DOM
+        const musicPlayer = document.getElementById('musicPlayer');
+        const adPlayer = document.getElementById('adPlayer');
+        const playBtn = document.getElementById('playPauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeEl = document.getElementById('currentTime');
+        const totalTimeEl = document.getElementById('totalTime');
+        const trackTitle = document.getElementById('trackTitle');
+        const trackArtist = document.getElementById('trackArtist');
+        const playlistContainer = document.getElementById('playlistContainer');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumePercent = document.getElementById('volumePercent');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const adTimer = document.getElementById('adTimer');
+        const adStatus = document.getElementById('adStatus');
+        const toggleAdsBtn = document.getElementById('toggleAdsBtn');
+        const testAdBtn = document.getElementById('testAdBtn');
+        const skipAdBtn = document.getElementById('skipAdBtn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const systemStatus = document.getElementById('systemStatus');
+        const currentMode = document.getElementById('currentMode');
+        const adsStatus = document.getElementById('adsStatus');
+        const ticker = document.getElementById('ticker');
+        const digitalClock = document.getElementById('digitalClock');
+        const clockDate = document.getElementById('clockDate');
+        const clockWeekday = document.getElementById('clockWeekday');
+        const shareBtn = document.getElementById('shareBtn');
+        const listenerCountEl = document.getElementById('listenerCount');
+
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
+        function init() {
+            console.log("🎵 Iniciando Rádio Vende+ PRO");
+            
+            // Configurar volume
+            setVolume(CONFIG.defaultVolume);
+            
+            // Criar playlist
+            createPlaylist();
+            
+            // Carregar primeira música
+            if (playlist.length > 0) {
+                loadTrack(0);
+            }
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Iniciar relógio
+            startClock();
+            
+            // Atualizar contador de ouvintes
+            startListenerCounter();
+            
+            // AUTO-PLAY - Tocar automaticamente
+            if (playlist.length > 0) {
+                // Tentar reproduzir imediatamente
+                const playPromise = musicPlayer.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            // Reprodução automática bem-sucedida
+                            isPlaying = true;
+                            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                            systemStatus.textContent = "Tocando música (auto-play)";
+                            currentMode.textContent = "🎵 Música";
+                            showNotification("🎵 Auto-play ativado!");
+                            autoPlayAttempted = true;
+                        })
+                        .catch(error => {
+                            console.log("Auto-play bloqueado pelo navegador - aguardando interação...");
+                            showNotification("👆 Clique em qualquer lugar para iniciar");
+                            
+                            // Adiciona um ouvinte de clique único para iniciar a reprodução
+                            const startAudio = () => {
+                                musicPlayer.play()
+                                    .then(() => {
+                                        isPlaying = true;
+                                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                                        systemStatus.textContent = "Tocando música";
+                                        currentMode.textContent = "🎵 Música";
+                                        showNotification("🎵 Reprodução iniciada!");
+                                    })
+                                    .catch(e => console.log("Erro ao iniciar:", e));
+                                
+                                document.removeEventListener('click', startAudio);
+                                document.removeEventListener('touchstart', startAudio);
+                            };
+                            
+                            document.addEventListener('click', startAudio);
+                            document.addEventListener('touchstart', startAudio);
+                        });
+                }
+            }
+            
+            // Atualizar ticker com a música atual
+            updateTicker();
+            
+            showNotification("🎵 Rádio Vende+ PRO pronta!");
+        }
+
+        // ============================================
+        // CONTADOR DE OUVINTES FICTÍCIOS
+        // ============================================
+        function startListenerCounter() {
+            // Variação aleatória de ouvintes a cada 30 segundos
+            setInterval(() => {
+                if (!isAdPlaying) {
+                    // Variação entre -5 e +15 ouvintes
+                    const variation = Math.floor(Math.random() * 21) - 5;
+                    listenerCount = Math.max(800, listenerCount + variation);
+                    listenerCountEl.textContent = listenerCount.toLocaleString();
+                }
+            }, 30000);
+        }
+
+        // ============================================
+        // COMPARTILHAR
+        // ============================================
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Rádio Vende+ PRO',
+                    text: 'Ouça a melhor rádio online!',
+                    url: window.location.href
+                })
+                .then(() => showNotification('✅ Compartilhado com sucesso!'))
+                .catch(() => showNotification('❌ Erro ao compartilhar'));
+            } else {
+                // Fallback para navegadores que não suportam Web Share API
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => showNotification('📋 Link copiado para área de transferência!'))
+                    .catch(() => showNotification('❌ Erro ao copiar link'));
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DA PLAYLIST
+        // ============================================
+        
+        function createPlaylist() {
+            if (playlist.length === 0) {
+                playlistContainer.innerHTML = '<div style="padding: 2rem; text-align: center;">Nenhuma música disponível</div>';
+                return;
+            }
+            
+            let html = '';
+            playlist.forEach((track, index) => {
+                html += `
+                    <div class="playlist-item ${index === currentIndex ? 'active' : ''}" onclick="playTrack(${index})">
+                        <div class="item-number">${index + 1}</div>
+                        <div class="item-info">
+                            <div class="item-title">${track.title}</div>
+                            <div class="item-artist">${track.artist}</div>
+                        </div>
+                        <div class="item-duration">${track.duration}</div>
+                    </div>
+                `;
+            });
+            
+            playlistContainer.innerHTML = html;
+        }
+
+        window.playTrack = function(index) {
+            if (index >= 0 && index < playlist.length) {
+                currentIndex = index;
+                loadTrack(currentIndex);
+                if (!isPlaying && !isAdPlaying) {
+                    playMusic();
+                }
+            }
+        };
+
+        function loadTrack(index) {
+            if (playlist.length === 0) return;
+            
+            const track = playlist[index];
+            
+            musicPlayer.src = track.src;
+            trackTitle.textContent = track.title;
+            trackArtist.textContent = track.artist;
+            totalTimeEl.textContent = track.duration;
+            
+            // Atualizar ticker
+            updateTicker();
+            
+            createPlaylist();
+            
+            if (isPlaying && !isAdPlaying) {
+                musicPlayer.play();
+            }
+            
+            progressFill.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+        }
+
+        function updateTicker() {
+            if (playlist.length > 0 && currentIndex >= 0) {
+                const track = playlist[currentIndex];
+                const songsUntilAd = CONFIG.musicBetweenAds - (musicPlayedCount % CONFIG.musicBetweenAds);
+                ticker.innerHTML = `
+                    <i class="fas fa-play"></i> TOCANDO AGORA: ${track.artist} - ${track.title} 
+                    <i class="fas fa-star"></i> PRÓXIMO ANÚNCIO EM: ${songsUntilAd} ${songsUntilAd === 1 ? 'música' : 'músicas'} 
+                    <i class="fas fa-star"></i> AUTO-PLAY ATIVADO 
+                    <i class="fas fa-star"></i>
+                `;
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DO RELÓGIO
+        // ============================================
+        
+        function startClock() {
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            
+            // Formato 24h
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            digitalClock.textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Data
+            const options = { 
+                year: 'numeric', 
+                month: '2-digit', 
+                day: '2-digit' 
+            };
+            clockDate.textContent = now.toLocaleDateString('pt-BR', options);
+            
+            // Dia da semana
+            const weekdayOptions = { 
+                weekday: 'long'
+            };
+            clockWeekday.textContent = now.toLocaleDateString('pt-BR', weekdayOptions).toUpperCase();
+        }
+
+        // ============================================
+        // FUNÇÕES DO PLAYER
+        // ============================================
+
+        function playMusic() {
+            if (playlist.length === 0) return;
+            
+            musicPlayer.play()
+                .then(() => {
+                    isPlaying = true;
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    systemStatus.textContent = "Tocando música";
+                    currentMode.textContent = "🎵 Música";
+                })
+                .catch(error => {
+                    console.log("Erro ao reproduzir:", error);
+                });
+        }
+
+        function pauseMusic() {
+            musicPlayer.pause();
+            isPlaying = false;
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            systemStatus.textContent = "Pausado";
+        }
+
+        function togglePlayPause() {
+            if (isAdPlaying) {
+                if (adPlayer.paused) {
+                    adPlayer.play();
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    adPlayer.pause();
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            } else {
+                if (isPlaying) {
+                    pauseMusic();
+                } else {
+                    playMusic();
+                }
+            }
+        }
+
+        function nextTrack() {
+            if (isAdPlaying || playlist.length === 0) return;
+            
+            if (shuffleMode) {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * playlist.length);
+                } while (newIndex === currentIndex && playlist.length > 1);
+                currentIndex = newIndex;
+            } else {
+                currentIndex = (currentIndex + 1) % playlist.length;
+                
+                if (!repeatMode && currentIndex === 0) {
+                    pauseMusic();
+                    return;
+                }
+            }
+            
+            loadTrack(currentIndex);
+            if (isPlaying) playMusic();
+            
+            // Contar música para anúncio
+            musicPlayedCount++;
+            checkAdInterval();
+        }
+
+        function prevTrack() {
+            if (isAdPlaying || playlist.length === 0) return;
+            
+            if (shuffleMode) {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * playlist.length);
+                } while (newIndex === currentIndex && playlist.length > 1);
+                currentIndex = newIndex;
+            } else {
+                currentIndex = (currentIndex - 1 + playlist.length) % playlist.length;
+            }
+            
+            loadTrack(currentIndex);
+            if (isPlaying) playMusic();
+        }
+
+        function toggleShuffle() {
+            shuffleMode = !shuffleMode;
+            shuffleBtn.style.background = shuffleMode ? '#E72676' : 'white';
+            shuffleBtn.style.color = shuffleMode ? 'white' : '#E72676';
+            showNotification(shuffleMode ? "🔀 Modo aleatório ativado" : "➡️ Modo normal");
+        }
+
+        function toggleRepeat() {
+            repeatMode = !repeatMode;
+            repeatBtn.style.background = repeatMode ? '#E72676' : 'white';
+            repeatBtn.style.color = repeatMode ? 'white' : '#E72676';
+            showNotification(repeatMode ? "🔁 Repetir ativado" : "➡️ Repetir desativado");
+        }
+
+        function updateProgress() {
+            if (musicPlayer.duration && !isAdPlaying) {
+                const percent = (musicPlayer.currentTime / musicPlayer.duration) * 100;
+                progressFill.style.width = `${percent}%`;
+                currentTimeEl.textContent = formatTime(musicPlayer.currentTime);
+            }
+        }
+
+        function setProgress(e) {
+            if (isAdPlaying || playlist.length === 0) return;
+            
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = musicPlayer.duration;
+            
+            if (duration) {
+                musicPlayer.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function setVolume(percent) {
+            const volume = percent / 100;
+            musicPlayer.volume = volume;
+            adPlayer.volume = volume;
+            volumeSlider.value = percent;
+            volumePercent.textContent = `${percent}%`;
+            
+            if (percent == 0) {
+                volumeIcon.className = "fas fa-volume-mute";
+            } else if (percent < 30) {
+                volumeIcon.className = "fas fa-volume-off";
+            } else if (percent < 70) {
+                volumeIcon.className = "fas fa-volume-down";
+            } else {
+                volumeIcon.className = "fas fa-volume-up";
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DE ANÚNCIOS
+        // ============================================
+
+        function checkAdInterval() {
+            if (musicPlayedCount > 0 && musicPlayedCount % CONFIG.musicBetweenAds === 0 && adsEnabled && !isAdPlaying) {
+                playNextAd();
+            }
+            
+            updateAdTimer();
+            updateTicker();
+        }
+
+        function updateAdTimer() {
+            const songsUntilAd = CONFIG.musicBetweenAds - (musicPlayedCount % CONFIG.musicBetweenAds);
+            adTimer.textContent = `${songsUntilAd} ${songsUntilAd === 1 ? 'música' : 'músicas'}`;
+        }
+
+        function playNextAd() {
+            if (!adsEnabled || advertisements.length === 0 || playlist.length === 0) return;
+            
+            currentAdIndex = (currentAdIndex + 1) % advertisements.length;
+            playAd(currentAdIndex);
+        }
+
+        function playAd(index) {
+            if (index < 0 || index >= advertisements.length) return;
+            
+            const ad = advertisements[index];
+            
+            musicPausedTime = musicPlayer.currentTime;
+            
+            if (isPlaying) {
+                pauseMusic();
+            }
+            
+            adPlayer.src = ad.src;
+            isAdPlaying = true;
+            
+            adStatus.textContent = `📢 ${ad.title} - ${ad.description}`;
+            adStatus.style.background = "linear-gradient(135deg, #ff0000, #cc0000)";
+            skipAdBtn.style.display = "block";
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            systemStatus.textContent = "Tocando anúncio";
+            currentMode.textContent = "📢 Anúncio";
+            
+            adPlayer.play()
+                .then(() => {
+                    adPlayer.onended = finishAd;
+                })
+                .catch(error => {
+                    console.error("Erro no anúncio:", error);
+                    finishAd();
+                });
+        }
+
+        function finishAd() {
+            isAdPlaying = false;
+            updateAdTimer();
+            
+            adStatus.textContent = "Aguardando próximo anúncio...";
+            adStatus.style.background = "linear-gradient(135deg, #E72676, #D31F6A)";
+            skipAdBtn.style.display = "none";
+            
+            if (playlist.length > 0) {
+                musicPlayer.currentTime = musicPausedTime;
+                playMusic();
+            }
+        }
+
+        function toggleAds() {
+            adsEnabled = !adsEnabled;
+            
+            if (adsEnabled) {
+                toggleAdsBtn.innerHTML = '<i class="fas fa-toggle-on"></i> Ativo';
+                toggleAdsBtn.classList.remove('off');
+                adsStatus.textContent = "📢 Anúncios: Ativos";
+                updateAdTimer();
+                showNotification("✅ Anúncios ativados");
+            } else {
+                toggleAdsBtn.innerHTML = '<i class="fas fa-toggle-off"></i> Inativo';
+                toggleAdsBtn.classList.add('off');
+                adsStatus.textContent = "📢 Anúncios: Inativos";
+                adTimer.textContent = "OFF";
+                adStatus.textContent = "Desativados";
+                showNotification("⛔ Anúncios desativados");
+                
+                if (isAdPlaying) {
+                    adPlayer.pause();
+                    finishAd();
+                }
+            }
+        }
+
+        function testAd() {
+            if (advertisements.length === 0) {
+                showNotification("❌ Nenhum anúncio configurado");
+                return;
+            }
+            playAd(currentAdIndex);
+        }
+
+        function skipAd() {
+            if (isAdPlaying) {
+                adPlayer.pause();
+                finishAd();
+                showNotification("⏭️ Anúncio pulado");
+            }
+        }
+
+        // ============================================
+        // UTILITÁRIOS
+        // ============================================
+
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        function setupEventListeners() {
+            playBtn.addEventListener('click', togglePlayPause);
+            prevBtn.addEventListener('click', prevTrack);
+            nextBtn.addEventListener('click', nextTrack);
+            shuffleBtn.addEventListener('click', toggleShuffle);
+            repeatBtn.addEventListener('click', toggleRepeat);
+            
+            musicPlayer.addEventListener('timeupdate', updateProgress);
+            musicPlayer.addEventListener('ended', nextTrack);
+            progressBar.addEventListener('click', setProgress);
+            
+            volumeSlider.addEventListener('input', (e) => setVolume(e.target.value));
+            
+            toggleAdsBtn.addEventListener('click', toggleAds);
+            testAdBtn.addEventListener('click', testAd);
+            skipAdBtn.addEventListener('click', skipAd);
+            
+            shareBtn.addEventListener('click', shareSite);
+        }
+
+        // Iniciar
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
